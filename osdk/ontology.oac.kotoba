@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-2310
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.glassmanufactureisic2310.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-2310")
+  (:iri-base "https://itonami.cloud/ns/glass-manufacture-isic-2310#")
+
+  (class :glass-manufacture-isic-2310/GlassPanelBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:glass-manufacture-isic-2310/DomainGovernedArtifact])
+    (:primary-key :glass-manufacture-isic-2310/entityId)
+    (:required [:glass-manufacture-isic-2310/entityId :glass-manufacture-isic-2310/batchId :glass-manufacture-isic-2310/lineType :glass-manufacture-isic-2310/panelCount :glass-manufacture-isic-2310/intakeTimestamp :glass-manufacture-isic-2310/nominalThicknessMm :glass-manufacture-isic-2310/productClass])
+    (:invariant "panelCount > 0 AND lineType IN {'float','tempering'}")
+    (:meaning "Enforces that every GlassPanelBatch must have a valid lineType and positive panelCount before entering the tempering phase."))
+
+  (class :glass-manufacture-isic-2310/GlazingStandardRule
+    (:extends [:kotoba/Resource])
+    (:implements [:glass-manufacture-isic-2310/DomainGovernedArtifact])
+    (:primary-key :glass-manufacture-isic-2310/entityId)
+    (:required [:glass-manufacture-isic-2310/entityId :glass-manufacture-isic-2310/ruleId :glass-manufacture-isic-2310/jurisdictionCode :glass-manufacture-isic-2310/productClassScope :glass-manufacture-isic-2310/minFlexuralStrengthMpa :glass-manufacture-isic-2310/maxEdgeDefectDepthMm :glass-manufacture-isic-2310/isActive])
+    (:invariant "FlexuralStrengthTest.measuredStrengthMpa >= GlazingStandardRule.minFlexuralStrengthMpa")
+    (:meaning "Validates that a batch's measured flexural strength meets or exceeds the minimum defined by its applicable GlazingStandardRule."))
+
+  (class :glass-manufacture-isic-2310/DefectScreeningRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:glass-manufacture-isic-2310/DomainGovernedArtifact])
+    (:primary-key :glass-manufacture-isic-2310/entityId)
+    (:required [:glass-manufacture-isic-2310/entityId :glass-manufacture-isic-2310/screeningId :glass-manufacture-isic-2310/panelSerial :glass-manufacture-isic-2310/defectType :glass-manufacture-isic-2310/defectDepthMm :glass-manufacture-isic-2310/screeningTimestamp :glass-manufacture-isic-2310/passFlag])
+    (:invariant "DefectScreeningRecord.defectDepthMm <= GlazingStandardRule.maxEdgeDefectDepthMm")
+    (:meaning "Ensures no panel proceeds past screening if its defect depth exceeds the jurisdictional maximum."))
+
+  (class :glass-manufacture-isic-2310/FlexuralStrengthTest
+    (:extends [:kotoba/Resource])
+    (:implements [:glass-manufacture-isic-2310/DomainGovernedArtifact])
+    (:primary-key :glass-manufacture-isic-2310/entityId)
+    (:required [:glass-manufacture-isic-2310/entityId :glass-manufacture-isic-2310/testId :glass-manufacture-isic-2310/batchId :glass-manufacture-isic-2310/measuredStrengthMpa :glass-manufacture-isic-2310/testTimestamp :glass-manufacture-isic-2310/robotStationId :glass-manufacture-isic-2310/passFlag])
+    (:invariant "certificateIssued == true IMPLIES ALL included FlexuralStrengthTest.passFlag == true")
+    (:meaning "Prevents a BatchShipment from being marked as certificateIssued unless all included batches have passed strength testing."))
+
+  (class :glass-manufacture-isic-2310/BatchShipment
+    (:extends [:kotoba/Resource])
+    (:implements [:glass-manufacture-isic-2310/DomainGovernedArtifact])
+    (:primary-key :glass-manufacture-isic-2310/entityId)
+    (:required [:glass-manufacture-isic-2310/entityId :glass-manufacture-isic-2310/shipmentId :glass-manufacture-isic-2310/destinationCode :glass-manufacture-isic-2310/dispatchTimestamp :glass-manufacture-isic-2310/totalPanelCount :glass-manufacture-isic-2310/certificateIssued])
+    (:invariant "startedAt > MAX(startedAt) OF ALL PRIOR PHASES")
+    (:meaning "Guarantees that TemperingGovernorPhase records are created in strictly ordered sequence with no retroactive backdating."))
+
+  (class :glass-manufacture-isic-2310/TemperingGovernorPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:glass-manufacture-isic-2310/DomainGovernedArtifact])
+    (:primary-key :glass-manufacture-isic-2310/entityId)
+    (:required [:glass-manufacture-isic-2310/entityId :glass-manufacture-isic-2310/phaseId :glass-manufacture-isic-2310/phaseName :glass-manufacture-isic-2310/startedAt :glass-manufacture-isic-2310/completedAt :glass-manufacture-isic-2310/isTerminal :glass-manufacture-isic-2310/checkpointRef])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A supervised superstep phase in the tempering governor state machine governing batch progression."))
+
+  (relation :glass-manufacture-isic-2310/batchContainsPanel
+    (:from :glass-manufacture-isic-2310/GlassPanelBatch)
+    (:to :glass-manufacture-isic-2310/DefectScreeningRecord)
+    (:foreign-key :glass-manufacture-isic-2310/entityId))
+
+  (relation :glass-manufacture-isic-2310/batchSubjectToRule
+    (:from :glass-manufacture-isic-2310/GlassPanelBatch)
+    (:to :glass-manufacture-isic-2310/GlazingStandardRule)
+    (:foreign-key :glass-manufacture-isic-2310/entityId))
+
+  (relation :glass-manufacture-isic-2310/batchHasStrengthTest
+    (:from :glass-manufacture-isic-2310/GlassPanelBatch)
+    (:to :glass-manufacture-isic-2310/FlexuralStrengthTest)
+    (:foreign-key :glass-manufacture-isic-2310/entityId))
+
+  (relation :glass-manufacture-isic-2310/shipmentIncludesBatch
+    (:from :glass-manufacture-isic-2310/BatchShipment)
+    (:to :glass-manufacture-isic-2310/GlassPanelBatch)
+    (:foreign-key :glass-manufacture-isic-2310/entityId))
+
+  (relation :glass-manufacture-isic-2310/phaseGovernsBatch
+    (:from :glass-manufacture-isic-2310/TemperingGovernorPhase)
+    (:to :glass-manufacture-isic-2310/GlassPanelBatch)
+    (:foreign-key :glass-manufacture-isic-2310/entityId))
+
+  (action :glass-manufacture-isic-2310/register-glass-batch
+    (:target :glass-manufacture-isic-2310/GlassPanelBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new GlassPanelBatch record at float-line or tempering-line intake."))
+
+  (action :glass-manufacture-isic-2310/record-defect-screening
+    (:target :glass-manufacture-isic-2310/DefectScreeningRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log an end-of-line optical or edge-defect screening result for a panel."))
+
+  (action :glass-manufacture-isic-2310/execute-flexural-test
+    (:target :glass-manufacture-isic-2310/FlexuralStrengthTest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run an ASTM C158 robot-driven flexural-strength test and record the result."))
+
+  (action :glass-manufacture-isic-2310/dispatch-batch-shipment
+    (:target :glass-manufacture-isic-2310/BatchShipment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create and dispatch a shipment containing one or more verified batches."))
+
+  (action :glass-manufacture-isic-2310/advance-governor-phase
+    (:target :glass-manufacture-isic-2310/TemperingGovernorPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition the tempering governor state machine to the next superstep phase."))
+
+)

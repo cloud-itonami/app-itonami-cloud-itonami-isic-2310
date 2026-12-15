@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-231-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic2310",
+  "ontologySha256": "f9f1d050562a4f8afbed3ac464b882993569df71115ed8841f0b7c597f0bcddd",
+  "ontologyMetadataSha256": "fe861296d82fd346cdc932f79caf4a38058b370386f94a555458ae99c728d2c8",
+  "sdkTreeSha256": "4a4b3e0ec6cd6f21fbcdf23ef43cb18a77ce9f90ad06f6b51a68882017ad7adb",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "6f28829690a50358be7b763a762234d00fad81b197d1ec3719b1aab1d7a0e2ba"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "4ab45bd2b44592a2c7ea2a7d365fc7f32af2856d840ae96ec72315159496a426"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "af11955df531470079bc9842fcdde6edd15c1fcae655601ae51cc575836c9b26"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceGovernorPhase.ts",
+      "sha256": "0427afbafb51b6268d68436f51fcf376f57d17ba99050f1c1fcf753c31d8a555"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchBatchShipment.ts",
+      "sha256": "97549af447cce33ed51917615c8e4bf5a5d45fe6a601309b58cc46c5a947f76b"
+    },
+    {
+      "path": "sdk/ontology/actions/executeFlexuralTest.ts",
+      "sha256": "43a5fb7ea7601abf6c3239547fda63ee17a17f42e8b1223541295aec8bc963c7"
+    },
+    {
+      "path": "sdk/ontology/actions/recordDefectScreening.ts",
+      "sha256": "bbf240944a3af3c4238df01fd321635e44424f7a5e7cacfc94fc401aac69572b"
+    },
+    {
+      "path": "sdk/ontology/actions/registerGlassBatch.ts",
+      "sha256": "bef0f2afd99bdd52ad85df2ede479ddd09007a438d69e0d278183df562031b11"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "08ba93eb39fdc9b9360689dafe9edee4178394d318056cb8a7960dad7f1e65db"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "faf1c4178b56d0110b75612a9f34b2f537a8f4239e7330932932329ce6f7efe0"
+    },
+    {
+      "path": "sdk/ontology/objects/BatchShipment.ts",
+      "sha256": "de8159e83596a7e74706950157280e6ba48652029f2a49588b9a6f0d3929c66d"
+    },
+    {
+      "path": "sdk/ontology/objects/DefectScreeningRecord.ts",
+      "sha256": "53ad4bb4b13ff91a78820addcd5560a8c4aa1dfd06cea6c3c27e26fb5b1d6f5a"
+    },
+    {
+      "path": "sdk/ontology/objects/FlexuralStrengthTest.ts",
+      "sha256": "b1c262d95a859d921f7fd7d0155fdc7add048fde818bed3208315de7293655cf"
+    },
+    {
+      "path": "sdk/ontology/objects/GlassPanelBatch.ts",
+      "sha256": "b30a6384afadd366ef0432d55c1eb419362859415dac9bff027d941cce9542ea"
+    },
+    {
+      "path": "sdk/ontology/objects/GlazingStandardRule.ts",
+      "sha256": "fb8dfede17b77ffcc4786ff8041bb8133702e0b0eb610d33001ede23e764d1c7"
+    },
+    {
+      "path": "sdk/ontology/objects/TemperingGovernorPhase.ts",
+      "sha256": "5b1a2dfcf7fc915740770ab316b9ad8f6c169de868c4a4edc809541e5a1a2bbb"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
