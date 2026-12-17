@@ -1,11 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DefectScreeningRecord } from './DefectScreeningRecord.js';
-import type { GlazingStandardRule } from './GlazingStandardRule.js';
-import type { FlexuralStrengthTest } from './FlexuralStrengthTest.js';
-import type { BatchShipment } from './BatchShipment.js';
-import type { TemperingGovernorPhase } from './TemperingGovernorPhase.js';
+import type { Isic2310SchemeEntry } from './Isic2310SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,37 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GlassPanelBatch {
+export namespace Isic2310Receipt {
   export type PropertyKeys =
-    | 'batchId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeTimestamp'
-    | 'lineType'
-    | 'nominalThicknessMm'
-    | 'panelCount'
-    | 'productClass'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly applicableRules: GlazingStandardRule.ObjectSet;
-    readonly governingPhase: $SingleLinkAccessor<TemperingGovernorPhase>;
-    readonly screeningRecords: DefectScreeningRecord.ObjectSet;
-    readonly shippingShipment: $SingleLinkAccessor<BatchShipment>;
-    readonly strengthTests: FlexuralStrengthTest.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2310SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,12 +58,6 @@ export namespace GlassPanelBatch {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -83,33 +70,39 @@ export namespace GlassPanelBatch {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly intakeTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LineType'
+     *   display name: 'ReceiptId'
      */
-    readonly lineType: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'NominalThicknessMm'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly nominalThicknessMm: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PanelCount'
+     *   display name: 'RootCid'
      */
-    readonly panelCount: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProductClass'
+     *   display name: 'SchemeEntryId'
      */
-    readonly productClass: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -122,38 +115,44 @@ export namespace GlassPanelBatch {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GlassPanelBatch, GlassPanelBatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2310Receipt, Isic2310Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GlassPanelBatch.Props = keyof GlassPanelBatch.Props,
-  > = $Osdk.Instance<GlassPanelBatch, OPTIONS, K>;
+    K extends keyof Isic2310Receipt.Props = keyof Isic2310Receipt.Props,
+  > = $Osdk.Instance<Isic2310Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GlassPanelBatch.Props = keyof GlassPanelBatch.Props,
+    K extends keyof Isic2310Receipt.Props = keyof Isic2310Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GlassPanelBatch extends $ObjectTypeDefinition {
+export interface Isic2310Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GlassPanelBatch';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2310Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GlassPanelBatch.ObjectSet;
-    props: GlassPanelBatch.Props;
-    linksType: GlassPanelBatch.Links;
-    strictProps: GlassPanelBatch.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'GlassPanelBatch';
-    description: 'A float-line or tempering-line batch of flat glass panels entering the production pipeline.';
-    displayName: 'Glass Panel Batch';
+    objectSet: Isic2310Receipt.ObjectSet;
+    props: Isic2310Receipt.Props;
+    linksType: Isic2310Receipt.Links;
+    strictProps: Isic2310Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic2310Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-2310.';
+    displayName: 'ISIC-2310 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -161,28 +160,24 @@ export interface GlassPanelBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicableRules: $ObjectMetadata.Link<GlazingStandardRule, true>;
-      governingPhase: $ObjectMetadata.Link<TemperingGovernorPhase, false>;
-      screeningRecords: $ObjectMetadata.Link<DefectScreeningRecord, true>;
-      shippingShipment: $ObjectMetadata.Link<BatchShipment, false>;
-      strengthTests: $ObjectMetadata.Link<FlexuralStrengthTest, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic2310SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,12 +193,6 @@ export interface GlassPanelBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -216,33 +205,39 @@ export interface GlassPanelBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      intakeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineType'
+       *   display name: 'ReceiptId'
        */
-      lineType: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NominalThicknessMm'
+       *   display name: 'RepositoryAnchorId'
        */
-      nominalThicknessMm: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PanelCount'
+       *   display name: 'RootCid'
        */
-      panelCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductClass'
+       *   display name: 'SchemeEntryId'
        */
-      productClass: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -255,22 +250,28 @@ export interface GlassPanelBatch extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.GlassPanelBatch';
+    rid: 'ri.Isic2310Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GlassPanelBatch = {
+export const Isic2310Receipt = {
   type: 'object',
-  apiName: 'GlassPanelBatch',
+  apiName: 'Isic2310Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GlassPanelBatch',
+    rid: 'ri.Isic2310Receipt',
   },
-} satisfies GlassPanelBatch & { internalDoNotUseMetadata: { rid: string } } as GlassPanelBatch;
+} satisfies Isic2310Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic2310Receipt;
